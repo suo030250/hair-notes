@@ -47,6 +47,8 @@
 
 - [游泳前後護髮](topics/swimming-hair-care.md)：泳帽界線、下水準備與泳後清潔潤護（reviewed）。
 
+- [染髮後頭皮刺癢怎麼辦？先停下來，記錄反應再評估](topics/hair-dye-reaction-awareness.md)：染髮反應、測試限制與醫療溝通。
+
 ## 綜合分析
 
 - [從美髮知識到 Reels](syntheses/hair-to-reels.md)：將有來源知識轉成腳本的工作流程（seed）。
@@ -104,6 +106,9 @@
 - [AAD 游泳季護髮](sources/aad-summer-hair.md)：泳帽、泳後沖洗及產品方向。
 - [Cleveland Clinic 氯水護髮](sources/cleveland-chlorine-hair.md)：下水前後照護與不完全隔絕的界線。
 
+- [NHS 染髮反應](sources/nhs-hair-dye-reactions.md)：延遲反應與就醫警訊。
+- [FDA 染髮安全](sources/fda-hair-dyes.md)：既往耐受與使用前測試界線。
+
 ## 問題與研究
 
 - [研究待辦與矛盾清單](questions/research-backlog.md)：待匯入資料、待驗證主張與研究結果入口。
@@ -114,7 +119,7 @@
 
 ## 網站閱讀版本
 
-已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十一篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
+已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十二篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
 
 ## 維護與創作入口
 

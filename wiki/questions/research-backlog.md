@@ -105,3 +105,7 @@ sources:
 ## Q025：泳池護髮配方與機轉差異
 
 2026-11-28：兩來源同建議泳帽及泳後沖洗，產品方向不同：AAD 泳者專用，Cleveland 溫和清潔及非每日深層清潔。保留條件，不化為人人固定頻率。綠髮機轉措辭不同，AAD 氯與銅互動、Cleveland 礦物非氯本身，未讀原始研究不採結論。不同髮況與配方的直接比較仍待查，不承諾完全隔絕、保色或自製去氯。見 [主題](../topics/swimming-hair-care.md) 及 [AAD](../sources/aad-summer-hair.md)、[Cleveland](../sources/cleveland-chlorine-hair.md)。
+
+## Q026：染髮反應的致敏成分與測試界線
+
+2026-11-29：NHS／FDA 衛教不能估算個人反應機率或判定過敏原；使用前測試陰性不保證安全。產品替代、貼膚檢查及重新染髮條件須個別醫療評估，尚無本篇可支持的通用安全間隔。[整理](../topics/hair-dye-reaction-awareness.md)。
