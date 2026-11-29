@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "hair-loss-conditions",
-  "last_published_date": "2026-11-28",
-  "last_article_id": "swimming-hair-care",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=swimming-hair-care",
-  "pending": {
-    "date": "2026-11-29",
-    "pillar": "hair-loss-conditions",
-    "article_id": "hair-dye-reaction-awareness",
-    "stage": "validation",
-    "reason": "文章已整理，等待檢查與公開驗證"
-  },
+  "next_pillar": "ingredients-nutrition",
+  "last_published_date": "2026-11-29",
+  "last_article_id": "hair-dye-reaction-awareness",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=hair-dye-reaction-awareness",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -162,6 +156,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=swimming-hair-care",
       "commit": "664347d2933e70112d58a000972f75df7184ff7c",
       "verification": "Public JSON; Chrome hair-care category/search/title/body/Cleveland source; no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-11-29",
+      "pillar": "hair-loss-conditions",
+      "article_id": "hair-dye-reaction-awareness",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=hair-dye-reaction-awareness",
+      "commit": "35bedf456cc21d034a4957665134142171f080b7",
+      "verification": "Public JSON contains article; headless Chrome verified color-perm category, search, title, body, NHS/FDA source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
