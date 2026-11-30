@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "ingredients-nutrition",
-  "last_published_date": "2026-11-29",
-  "last_article_id": "hair-dye-reaction-awareness",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=hair-dye-reaction-awareness",
-  "pending": {
-    "date": "2026-11-30",
-    "pillar": "ingredients-nutrition",
-    "article_id": "cationic-conditioner-basics",
-    "stage": "validation",
-    "reason": "等待檢查與公開驗證"
-  },
+  "next_pillar": "scalp-physiology",
+  "last_published_date": "2026-11-30",
+  "last_article_id": "cationic-conditioner-basics",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=cationic-conditioner-basics",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -170,6 +164,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=hair-dye-reaction-awareness",
       "commit": "35bedf456cc21d034a4957665134142171f080b7",
       "verification": "Public JSON contains article; headless Chrome verified color-perm category, search, title, body, NHS/FDA source links and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-11-30",
+      "pillar": "ingredients-nutrition",
+      "article_id": "cationic-conditioner-basics",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=cationic-conditioner-basics",
+      "commit": "85cabbc744ee7c663eb8401d1ac99a81c722395f",
+      "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, both research links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
