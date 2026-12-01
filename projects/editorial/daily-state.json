@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "scalp-physiology",
-  "last_published_date": "2026-11-30",
-  "last_article_id": "cationic-conditioner-basics",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=cationic-conditioner-basics",
-  "pending": {
-    "date": "2026-12-01",
-    "pillar": "scalp-physiology",
-    "article_id": "gray-hair-pigment-basics",
-    "stage": "validation",
-    "reason": "等待檢查與公開驗證"
-  },
+  "next_pillar": "routine-myths",
+  "last_published_date": "2026-12-01",
+  "last_article_id": "gray-hair-pigment-basics",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=gray-hair-pigment-basics",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -178,6 +172,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=cationic-conditioner-basics",
       "commit": "85cabbc744ee7c663eb8401d1ac99a81c722395f",
       "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, both research links and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-01",
+      "pillar": "scalp-physiology",
+      "article_id": "gray-hair-pigment-basics",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=gray-hair-pigment-basics",
+      "commit": "9678d74551257607661de57fe81b5e6fff3edd6d",
+      "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, CDA/AAD source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
