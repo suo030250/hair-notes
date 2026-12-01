@@ -51,6 +51,8 @@
 
 - [護髮乳為什麼能讓頭髮好梳？認識陽離子調理劑](topics/cationic-conditioner-basics.md)：陽離子調理作用與髮束證據界線。
 
+- [白髮為什麼長出來？從毛囊色素到染髮選擇](topics/gray-hair-pigment-basics.md)：毛囊色素、白髮變化與造型溝通。
+
 ## 綜合分析
 
 - [從美髮知識到 Reels](syntheses/hair-to-reels.md)：將有來源知識轉成腳本的工作流程（seed）。
@@ -114,6 +116,9 @@
 - [Tham 等陽離子調理實驗](sources/tham-conditioner-electrokinetics-2025.md)：離體濕梳與氧化指標。
 - [Fernandes 等護髮物理化學綜述](sources/fernandes-conditioning-review-2023.md)：帶電吸附與配方選擇。
 
+- [CDA 白髮衛教](sources/cda-grey-hair.md)：色素生成、年齡與遺傳。
+- [AAD 白髮衛教](sources/aad-gray-hair.md)：拔除、逆轉證據及個別評估界線。
+
 ## 問題與研究
 
 - [研究待辦與矛盾清單](questions/research-backlog.md)：待匯入資料、待驗證主張與研究結果入口。
@@ -124,7 +129,7 @@
 
 ## 網站閱讀版本
 
-已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十三篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
+已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十四篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
 
 ## 維護與創作入口
 

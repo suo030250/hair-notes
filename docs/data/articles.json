@@ -1435,5 +1435,67 @@
       "研究方法的重複測量不等於不同使用者的人數；圖片、補充文件與所有底層引用未逐一審閱。",
       "原研究有 Anton Paar、Ashland 機構作者，並揭露公共研究資助及無已知競爭利益聲明；綜述由葡萄牙 FCT 資助。完整紀錄見 Wiki 來源摘要。"
     ]
+  },
+  {
+    "id": "gray-hair-pigment-basics",
+    "title": "白髮為什麼長出來？從毛囊色素到染髮選擇",
+    "category": "hair-care",
+    "summary": "白髮和毛囊裡的色素生成有關，每個人的出現時間也不同。從基本生理認識白髮，分清拔除與轉黑宣稱的限制，再依自己的喜好討論保留或染色。",
+    "status": "reviewed",
+    "created": "2026-12-01",
+    "updated": "2026-12-01",
+    "tags": [
+      "頭皮生理與科學",
+      "白髮",
+      "黑色素",
+      "染髮溝通"
+    ],
+    "wikiPath": "wiki/topics/gray-hair-pigment-basics.md",
+    "sections": [
+      {
+        "heading": "顏色來自毛囊裡的色素",
+        "paragraphs": [
+          "頭髮的顏色與黑色素（melanin）有關。毛囊中有製造色素的細胞，稱為黑色素細胞（melanocytes）；隨著色素生成減少，新長出的頭髮顏色會變淡。白髮不是頭皮清潔不夠的證據。[1]"
+        ]
+      },
+      {
+        "heading": "出現白髮的時間，每個人都不同",
+        "paragraphs": [
+          "年齡和遺傳都會影響白髮出現的時間；家人較早出現白髮，自己也可能有相近的走向。這不是人人共用的倒數時鐘，不能只憑年紀或幾根白髮判定健康狀況。[1]",
+          "白髮可以是正常老化的一部分。如果對提早出現的變化感到擔心，可以由皮膚科評估是否有需要處理的背景因素，而不是自己認定缺乏某種營養素就補充。[2]"
+        ]
+      },
+      {
+        "heading": "拔掉或「轉黑」產品，能解決嗎？",
+        "paragraphs": [
+          "AAD 提醒，拔掉白髮可能造成髮量變稀，重新長出的仍可能是白髮。它也指出，關於白髮恢復色素的研究仍有待釐清；不能把少數情境或研究線索，當成洗護產品一定能讓頭髮轉黑的保證。[2]"
+        ]
+      },
+      {
+        "heading": "保留銀白，或調整髮色，都可以討論",
+        "paragraphs": [
+          "AAD 說明，不喜歡白髮外觀的人可以選擇染髮，但染劑也可能刺激頭皮或引起過敏，選擇時需要留意成分與皮膚敏感狀況。[2]",
+          "我們的溝通提案是先說明你希望完整遮蓋、讓白髮與原髮色自然融合，或保留銀白，再討論整理頻率、可接受的維護方式與曾有的染髮反應。這是造型方向的選擇，不是讓毛囊恢復製造色素的治療。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Canadian Dermatology Association — Grey Hair",
+        "url": "https://dermatology.ca/public-patients/diseases-conditions/hair-conditions/grey-hair/",
+        "accessed": "2026-12-01"
+      },
+      {
+        "title": "American Academy of Dermatology — What causes gray hair, and can I stop it?",
+        "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/gray-hair-causes",
+        "accessed": "2026-12-01"
+      }
+    ],
+    "limitations": [
+      "依加拿大與美國皮膚科專業機構公眾衛教整理，並非新的人體試驗，也未提供產品比較或個人診斷。",
+      "不以白髮數量、位置或出現年齡判斷缺乏症、疾病或壓力程度；不提供藥物、補充劑劑量或轉黑保證。",
+      "AAD 頁面更新於 2024-12-19；CDA 頁面未列明確更新日期。未審閱圖片與全部底層研究，不採固定週期次數或疾病關聯作自我檢測門檻。",
+      "兩頁未見本頁專項資助／個人利益揭露，屬未知；不代表已確認無利益關係。"
+    ]
   }
 ]

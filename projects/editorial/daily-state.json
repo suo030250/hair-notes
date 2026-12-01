@@ -11,7 +11,13 @@
   "last_published_date": "2026-11-30",
   "last_article_id": "cationic-conditioner-basics",
   "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=cationic-conditioner-basics",
-  "pending": null,
+  "pending": {
+    "date": "2026-12-01",
+    "pillar": "scalp-physiology",
+    "article_id": "gray-hair-pigment-basics",
+    "stage": "validation",
+    "reason": "等待檢查與公開驗證"
+  },
   "history": [
     {
       "date": "2026-11-11",
