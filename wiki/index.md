@@ -53,6 +53,8 @@
 
 - [白髮為什麼長出來？從毛囊色素到染髮選擇](topics/gray-hair-pigment-basics.md)：毛囊色素、白髮變化與造型溝通。
 
+- [離子夾前，頭髮要先乾嗎？熱造型的日常界線](topics/flat-iron-dry-hair.md)：乾髮條件、熱度與頻率的衛教界線。
+
 ## 綜合分析
 
 - [從美髮知識到 Reels](syntheses/hair-to-reels.md)：將有來源知識轉成腳本的工作流程（seed）。
@@ -119,6 +121,8 @@
 - [CDA 白髮衛教](sources/cda-grey-hair.md)：色素生成、年齡與遺傳。
 - [AAD 白髮衛教](sources/aad-gray-hair.md)：拔除、逆轉證據及個別評估界線。
 
+- [AAD 減少造型傷害](sources/aad-hair-styling.md)：離子夾與電棒的使用建議及限制。
+
 ## 問題與研究
 
 - [研究待辦與矛盾清單](questions/research-backlog.md)：待匯入資料、待驗證主張與研究結果入口。
@@ -129,7 +133,7 @@
 
 ## 網站閱讀版本
 
-已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十四篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
+已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十五篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
 
 ## 維護與創作入口
 
