@@ -11,7 +11,13 @@
   "last_published_date": "2026-12-02",
   "last_article_id": "flat-iron-dry-hair",
   "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=flat-iron-dry-hair",
-  "pending": null,
+  "pending": {
+    "date": "2026-12-03",
+    "pillar": "hair-loss-conditions",
+    "article_id": "patchy-hair-loss-observation",
+    "stage": "validation",
+    "reason": "等待檢查與公開驗證"
+  },
   "history": [
     {
       "date": "2026-11-11",

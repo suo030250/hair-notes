@@ -55,6 +55,8 @@
 
 - [離子夾前，頭髮要先乾嗎？熱造型的日常界線](topics/flat-iron-dry-hair.md)：乾髮條件、熱度與頻率的衛教界線。
 
+- [突然發現一塊頭髮變少？先記錄變化，再讓皮膚科評估](topics/patchy-hair-loss-observation.md)：局部缺髮的觀察、診斷界線與轉介。
+
 ## 綜合分析
 
 - [從美髮知識到 Reels](syntheses/hair-to-reels.md)：將有來源知識轉成腳本的工作流程（seed）。
@@ -123,6 +125,9 @@
 
 - [AAD 減少造型傷害](sources/aad-hair-styling.md)：離子夾與電棒的使用建議及限制。
 
+- [AAD 圓禿表現](sources/aad-alopecia-areata-symptoms.md)：缺髮形狀及伴隨變化的觀察界線。
+- [NIAMS 圓禿診斷與支持](sources/niams-alopecia-areata-diagnosis.md)：差異評估與個別檢查。
+
 ## 問題與研究
 
 - [研究待辦與矛盾清單](questions/research-backlog.md)：待匯入資料、待驗證主張與研究結果入口。
@@ -133,7 +138,7 @@
 
 ## 網站閱讀版本
 
-已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十五篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
+已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十六篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
 
 ## 維護與創作入口
 
