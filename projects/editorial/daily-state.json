@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "hair-loss-conditions",
-  "last_published_date": "2026-12-02",
-  "last_article_id": "flat-iron-dry-hair",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=flat-iron-dry-hair",
-  "pending": {
-    "date": "2026-12-03",
-    "pillar": "hair-loss-conditions",
-    "article_id": "patchy-hair-loss-observation",
-    "stage": "validation",
-    "reason": "等待檢查與公開驗證"
-  },
+  "next_pillar": "ingredients-nutrition",
+  "last_published_date": "2026-12-03",
+  "last_article_id": "patchy-hair-loss-observation",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=patchy-hair-loss-observation",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -194,6 +188,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=flat-iron-dry-hair",
       "commit": "4bdb6295eb6f6ac5a1b727f2204d19368b06f278",
       "verification": "Public JSON contains article; headless Chrome verified styling category, search, title, body, AAD source link and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-03",
+      "pillar": "hair-loss-conditions",
+      "article_id": "patchy-hair-loss-observation",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=patchy-hair-loss-observation",
+      "commit": "6bc7e770f47e2a3f68697071603b0a5a46496532",
+      "verification": "Public JSON contains article; headless Chrome verified faq category, search, title, body, AAD/NIAMS source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
