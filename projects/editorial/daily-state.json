@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "ingredients-nutrition",
-  "last_published_date": "2026-12-03",
-  "last_article_id": "patchy-hair-loss-observation",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=patchy-hair-loss-observation",
-  "pending": {
-    "date": "2026-12-04",
-    "pillar": "ingredients-nutrition",
-    "article_id": "iron-hair-nutrition",
-    "stage": "validation",
-    "reason": "等待檢查與公開驗證"
-  },
+  "next_pillar": "scalp-physiology",
+  "last_published_date": "2026-12-04",
+  "last_article_id": "iron-hair-nutrition",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=iron-hair-nutrition",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -202,6 +196,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=patchy-hair-loss-observation",
       "commit": "6bc7e770f47e2a3f68697071603b0a5a46496532",
       "verification": "Public JSON contains article; headless Chrome verified faq category, search, title, body, AAD/NIAMS source links and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-04",
+      "pillar": "ingredients-nutrition",
+      "article_id": "iron-hair-nutrition",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=iron-hair-nutrition",
+      "commit": "20d045b65178b528ecb7095b9cc5b5ee8bdd3974",
+      "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, NIH/AAD source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
