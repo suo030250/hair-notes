@@ -3,7 +3,7 @@ title: "AAD：落髮照護與補充前的需求評估"
 type: source
 status: reviewed
 created: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-04
 tags: [成分解析與飲食營養, 鋅]
 sources: []
 ---
@@ -33,3 +33,7 @@ sources: []
 ## 相關頁面
 
 - [鋅的飲食與補充界線](../topics/zinc-hair-nutrition.md)
+
+## 2026-12-04 鐵營養回查
+
+重新開啟原頁，讀第 1、11–13 點：鐵／蛋白攝取不足可與落髮相關，補充前先評估；不支持只看掉髮就補鐵。[今日 HTML](../../raw/hair/aad-hair-loss-self-care-2026-12-04.html)、[閱讀文字](../../raw/hair/iron-web-reader-2026-12-04.json)、[取得紀錄](../../raw/hair/iron-acquisition-2026-12-04.json)。未見明確更新日期，未視讀圖片或回查底層研究；不把其他營養素的過量落髮例子套在鐵上，鐵風險另引 [NIH](nih-iron.md)。相關：[鐵營養](../topics/iron-hair-nutrition.md)。
