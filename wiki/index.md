@@ -59,6 +59,8 @@
 
 - [掉髮就要補鐵嗎？先看飲食，再由專業評估需要](topics/iron-hair-nutrition.md)：食物來源、鐵蛋白限制與補充前評估。
 
+- [摸得到的頭髮，和毛囊有什麼不同？認識髮幹與生長的位置](topics/hair-shaft-and-follicle.md)：髮幹、毛囊與剃後觸感的差別。
+
 ## 綜合分析
 
 - [從美髮知識到 Reels](syntheses/hair-to-reels.md)：將有來源知識轉成腳本的工作流程（seed）。
@@ -132,6 +134,9 @@
 
 - [NIH ODS 鐵營養](sources/nih-iron.md)：營養功能、檢驗情境與補充風險。
 
+- [Cleveland Clinic 終毛構造](sources/cleveland-terminal-hair.md)：髮幹、髮根與毛球生長。
+- [Mayo Clinic 剃除迷思](sources/mayo-shaving-hair.md)：切面觸感與生長速度的區分。
+
 ## 問題與研究
 
 - [研究待辦與矛盾清單](questions/research-backlog.md)：待匯入資料、待驗證主張與研究結果入口。
@@ -142,7 +147,7 @@
 
 ## 網站閱讀版本
 
-已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十七篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
+已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含二十八篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
 
 ## 維護與創作入口
 

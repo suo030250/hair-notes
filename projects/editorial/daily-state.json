@@ -11,7 +11,13 @@
   "last_published_date": "2026-12-04",
   "last_article_id": "iron-hair-nutrition",
   "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=iron-hair-nutrition",
-  "pending": null,
+  "pending": {
+    "date": "2026-12-05",
+    "pillar": "scalp-physiology",
+    "article_id": "hair-shaft-and-follicle",
+    "stage": "validation",
+    "reason": "等待檢查與公開驗證"
+  },
   "history": [
     {
       "date": "2026-11-11",
