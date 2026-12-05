@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "scalp-physiology",
-  "last_published_date": "2026-12-04",
-  "last_article_id": "iron-hair-nutrition",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=iron-hair-nutrition",
-  "pending": {
-    "date": "2026-12-05",
-    "pillar": "scalp-physiology",
-    "article_id": "hair-shaft-and-follicle",
-    "stage": "validation",
-    "reason": "等待檢查與公開驗證"
-  },
+  "next_pillar": "routine-myths",
+  "last_published_date": "2026-12-05",
+  "last_article_id": "hair-shaft-and-follicle",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=hair-shaft-and-follicle",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -210,6 +204,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=iron-hair-nutrition",
       "commit": "20d045b65178b528ecb7095b9cc5b5ee8bdd3974",
       "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, NIH/AAD source links and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-05",
+      "pillar": "scalp-physiology",
+      "article_id": "hair-shaft-and-follicle",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=hair-shaft-and-follicle",
+      "commit": "632b55791fe8db07b26792dc92adef5e63019d4a",
+      "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, Cleveland/Mayo source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",

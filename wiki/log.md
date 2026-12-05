@@ -383,3 +383,8 @@
 - 支柱：頭皮生理與科學；查重並保存 Cleveland HTML、兩機構閱讀文字及限制；Mayo 直接 HTML 下載 403，僅保存可讀文字副本，新增兩摘要、主題與公開文章，更新索引、Q032、README 與 pending。
 - 區分生理說明、剃除例子的適用範圍與剪髮解剖推論；不把粗硬觸感當毛囊變強，不作生髮或疾病治療保證。
 - 使用最新遠端隔離快照，排除 raw 全文、暫存及原有未提交工作。
+
+## [2026-12-05] create | 髮幹毛囊文章公開驗證完成
+
+- 發布提交 `632b55791fe8db07b26792dc92adef5e63019d4a`；[公開文章](https://suo030250.github.io/hair-notes/article.html?id=hair-shaft-and-follicle) 可讀。公開 JSON、Chrome 日常護理分類／搜尋／標題／正文／Cleveland 與 Mayo 來源及 320px 無水平溢出均通過。
+- 今日完成，下一支柱為洗護習慣與迷思破除。raw 全文限內部，保留 Mayo HTML 403 限制及原有未提交工作。
