@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "routine-myths",
-  "last_published_date": "2026-12-05",
-  "last_article_id": "hair-shaft-and-follicle",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=hair-shaft-and-follicle",
-  "pending": {
-    "date": "2026-12-06",
-    "pillar": "routine-myths",
-    "article_id": "leave-in-conditioner-use",
-    "stage": "validation",
-    "reason": "等待檢查與公開驗證"
-  },
+  "next_pillar": "hair-loss-conditions",
+  "last_published_date": "2026-12-06",
+  "last_article_id": "leave-in-conditioner-use",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=leave-in-conditioner-use",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -218,6 +212,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=hair-shaft-and-follicle",
       "commit": "632b55791fe8db07b26792dc92adef5e63019d4a",
       "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, Cleveland/Mayo source links and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-06",
+      "pillar": "routine-myths",
+      "article_id": "leave-in-conditioner-use",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=leave-in-conditioner-use",
+      "commit": "3ccaf1985b7b1675a78136e3d5d07673ed891508",
+      "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, AAD source link and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
