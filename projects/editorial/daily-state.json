@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "hair-loss-conditions",
-  "last_published_date": "2026-12-06",
-  "last_article_id": "leave-in-conditioner-use",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=leave-in-conditioner-use",
-  "pending": {
-    "date": "2026-12-07",
-    "pillar": "hair-loss-conditions",
-    "article_id": "scalp-psoriasis-communication",
-    "stage": "validation",
-    "reason": "等待檢查與公開驗證"
-  },
+  "next_pillar": "ingredients-nutrition",
+  "last_published_date": "2026-12-07",
+  "last_article_id": "scalp-psoriasis-communication",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=scalp-psoriasis-communication",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -226,6 +220,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=leave-in-conditioner-use",
       "commit": "3ccaf1985b7b1675a78136e3d5d07673ed891508",
       "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, AAD source link and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-07",
+      "pillar": "hair-loss-conditions",
+      "article_id": "scalp-psoriasis-communication",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=scalp-psoriasis-communication",
+      "commit": "2bcebb0804a12ed16f17321fbed9298d8c1420d5",
+      "verification": "Public JSON contains article; headless Chrome verified faq category, search, title, body, Cleveland/NHS source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
