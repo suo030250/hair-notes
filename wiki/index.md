@@ -65,6 +65,8 @@
 
 - [頭皮乾癬會傳染嗎？認識反覆脫屑與就醫溝通](topics/scalp-psoriasis-communication.md)：不傳染的疾病與未確診脫屑的界線。
 
+- [護髮乳成分有 Alcohol，就一定會乾澀嗎？先讀完整名稱](topics/fatty-alcohol-hair-labels.md)：乙醇、脂肪醇與配方因果的區分。
+
 ## 綜合分析
 
 - [從美髮知識到 Reels](syntheses/hair-to-reels.md)：將有來源知識轉成腳本的工作流程（seed）。
@@ -146,6 +148,8 @@
 - [Cleveland Clinic 頭皮乾癬](sources/cleveland-scalp-psoriasis.md)：症狀重疊與評估。
 - [NHS 乾癬衛教](sources/nhs-psoriasis.md)：不傳染、求助與支持。
 
+- [FDA Alcohol Free](sources/fda-alcohol-free.md)：成分名稱與美國標示情境。
+
 ## 問題與研究
 
 - [研究待辦與矛盾清單](questions/research-backlog.md)：待匯入資料、待驗證主張與研究結果入口。
@@ -156,7 +160,7 @@
 
 ## 網站閱讀版本
 
-已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含三十篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
+已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含三十一篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
 
 ## 維護與創作入口
 

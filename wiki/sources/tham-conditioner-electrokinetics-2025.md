@@ -3,7 +3,7 @@ title: "Tham 等：陽離子調理髮束實驗"
 type: source
 status: reviewed
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-08
 tags: [成分解析與飲食營養, 護髮乳, 陽離子調理劑]
 sources: []
 ---
@@ -27,3 +27,7 @@ RIE2020 AME IAF-PP A20G1a0046、CRF-ATR／A*STAR BMRC 資助；作者機構包�
 已讀書目、本文相關段落、方法／結論及資助聲明；未視讀圖片、未讀補充文件或逐一回查底層研究。不提供操作配方、安全排名或生髮主張。完整捐髮者數未知，不以測量次數當人數。
 
 相關：[陽離子調理入門](../topics/cationic-conditioner-basics.md)。
+
+## 2026-12-08 脂肪醇配方回查
+
+回讀 MATERIALS AND METHODS／Conditioner formulations、Table 1，四個模型皆含 cetyl／stearyl alcohol；這不是有無脂肪醇的對照，不能將梳理結果歸因單一脂肪醇。[今日 HTML](../../raw/hair/tham-conditioner-electrokinetics-2025-2026-12-08.html)、[閱讀副本](../../raw/hair/fatty-alcohol-web-reader-2026-12-08.json)、[取得紀錄](../../raw/hair/fatty-alcohol-acquisition-2026-12-08.json)。既有對象、樣本與資助限制仍適用；不提供原配方比例／操作作居家教學。相關：[成分標示](../topics/fatty-alcohol-hair-labels.md)。
