@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "ingredients-nutrition",
-  "last_published_date": "2026-12-07",
-  "last_article_id": "scalp-psoriasis-communication",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=scalp-psoriasis-communication",
-  "pending": {
-    "date": "2026-12-08",
-    "pillar": "ingredients-nutrition",
-    "article_id": "fatty-alcohol-hair-labels",
-    "stage": "validation",
-    "reason": "等待檢查與公開驗證"
-  },
+  "next_pillar": "scalp-physiology",
+  "last_published_date": "2026-12-08",
+  "last_article_id": "fatty-alcohol-hair-labels",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=fatty-alcohol-hair-labels",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -234,6 +228,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=scalp-psoriasis-communication",
       "commit": "2bcebb0804a12ed16f17321fbed9298d8c1420d5",
       "verification": "Public JSON contains article; headless Chrome verified faq category, search, title, body, Cleveland/NHS source links and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-08",
+      "pillar": "ingredients-nutrition",
+      "article_id": "fatty-alcohol-hair-labels",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=fatty-alcohol-hair-labels",
+      "commit": "8a9a22d0250aed1070b2c035db9767c969df6016",
+      "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, FDA/Tham source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
