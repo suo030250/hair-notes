@@ -67,6 +67,8 @@
 
 - [護髮乳成分有 Alcohol，就一定會乾澀嗎？先讀完整名稱](topics/fatty-alcohol-hair-labels.md)：乙醇、脂肪醇與配方因果的區分。
 
+- [雞皮疙瘩和毛囊有什麼關係？認識立毛肌](topics/goosebumps-arrector-pili.md)：立毛肌、動物研究與人體療效的界線。
+
 ## 綜合分析
 
 - [從美髮知識到 Reels](syntheses/hair-to-reels.md)：將有來源知識轉成腳本的工作流程（seed）。
@@ -150,6 +152,9 @@
 
 - [FDA Alcohol Free](sources/fda-alcohol-free.md)：成分名稱與美國標示情境。
 
+- [Cleveland Clinic 雞皮疙瘩](sources/cleveland-goosebumps.md)：自動反應與觸發因素。
+- [NIH 立毛研究新聞](sources/nih-goosebumps-2020.md)：小鼠機制與全文限制。
+
 ## 問題與研究
 
 - [研究待辦與矛盾清單](questions/research-backlog.md)：待匯入資料、待驗證主張與研究結果入口。
@@ -160,7 +165,7 @@
 
 ## 網站閱讀版本
 
-已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含三十一篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
+已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含三十二篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
 
 ## 維護與創作入口
 

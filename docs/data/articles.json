@@ -1925,5 +1925,67 @@
       "髮束研究線上發表 2025-10-22、卷期 2026-04，非人體試驗；四配方共有脂肪醇，不能分離其單獨效果。",
       "原研究資助包括 RIE2020 AME IAF-PP 與 A*STAR，作者機構含 Anton Paar、Ashland，聲明無已知競爭利益；FDA 本頁專項資助未知。未視讀圖片及補充文件，不提供濃度配方、安全保證或生髮承諾。"
     ]
+  },
+  {
+    "id": "goosebumps-arrector-pili",
+    "title": "雞皮疙瘩和毛囊有什麼關係？認識立毛肌",
+    "category": "hair-care",
+    "summary": "起雞皮疙瘩時，毛囊旁的立毛肌正在參與反應。認識毛髮為什麼會立起，也練習分清短暫生理反應、動物研究與人體生髮方法之間的界線。",
+    "status": "reviewed",
+    "created": "2026-12-09",
+    "updated": "2026-12-09",
+    "tags": [
+      "頭皮生理與科學",
+      "立毛肌",
+      "毛囊",
+      "研究判讀"
+    ],
+    "wikiPath": "wiki/topics/goosebumps-arrector-pili.md",
+    "sections": [
+      {
+        "heading": "毛囊旁邊，還有會收縮的小肌肉",
+        "paragraphs": [
+          "覺得冷或突然感動時，皮膚可能冒出雞皮疙瘩。這是自動反應：毛囊附近的小肌肉收縮，把毛髮拉直，皮膚表面也跟著隆起。這種小肌肉叫做立毛肌（arrector pili muscle）。[1][2]"
+        ]
+      },
+      {
+        "heading": "毛髮立起，不等於頭髮正在變多",
+        "paragraphs": [
+          "起雞皮疙瘩是立毛反應，不是數髮量的方法。Cleveland Clinic 說明，寒冷、驚嚇或音樂帶來的情緒，都可能觸發這類反應。[1]",
+          "因此，我們不建議用有沒有雞皮疙瘩判斷毛囊健不健康；這是本篇的觀察界線，不能當成落髮自我檢測。"
+        ]
+      },
+      {
+        "heading": "看到冷刺激生髮新聞，先看研究對象",
+        "paragraphs": [
+          "NIH 2020 年介紹一項小鼠研究：研究者透過神經與肌肉的操作，探索它們如何影響毛囊幹細胞；冷暴露也是實驗的一部分。[2]",
+          "這是動物機制研究的轉述，不能據此說冷水洗頭、冰敷頭皮或刻意受冷能讓人長髮。本篇不把它轉成居家生髮方法，也不提供冷刺激的溫度或時間。"
+        ]
+      },
+      {
+        "heading": "把感受說清楚，比替毛囊打分數更有用",
+        "paragraphs": [
+          "諮詢時可以描述：何時發生、是否短暫，以及有沒有持續的不舒服。這是溝通提案；如果隆起或不適一直存在，不要只當作一般雞皮疙瘩，交由醫療人員評估。[1]"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cleveland Clinic — Why You Have Goosebumps on Your Skin",
+        "url": "https://health.clevelandclinic.org/why-do-you-get-goosebumps",
+        "accessed": "2026-12-09"
+      },
+      {
+        "title": "NIH — What goosebumps are for",
+        "url": "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
+        "accessed": "2026-12-09"
+      }
+    ],
+    "limitations": [
+      "本篇採專業機構衛教與研究新聞，不是個人的頭皮診斷或生髮療效評估。",
+      "Cleveland Clinic 頁標 2025-02-24；僅採立毛機制、觸發因素與持續不明變化的溝通，不採毛孔開關或人體保溫效果的說法。NIH 對人體保溫功能的描述不同，保留為待查問題。",
+      "NIH 頁標 2020-07-28，介紹 Shwartz 等 Cell 研究（DOI 10.1016/j.cell.2020.06.031；PMID 32679029）。原研究 PubMed 本次遇瀏覽器驗證，未完整讀取原文；每組樣本數及完整利益揭露未核實，不補寫效果大小。",
+      "研究資助含 NIH 的 NIAMS／NIDDK，以及其他基金會與台灣研究機構，完整轉述清單見來源摘要；兩機構網頁自身專項資助未知。未視讀圖片，不將動物發現當人體療效。"
+    ]
   }
 ]
