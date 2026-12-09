@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "scalp-physiology",
-  "last_published_date": "2026-12-08",
-  "last_article_id": "fatty-alcohol-hair-labels",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=fatty-alcohol-hair-labels",
-  "pending": {
-    "date": "2026-12-09",
-    "pillar": "scalp-physiology",
-    "article_id": "goosebumps-arrector-pili",
-    "stage": "validation",
-    "reason": "等待檢查及公開驗證"
-  },
+  "next_pillar": "routine-myths",
+  "last_published_date": "2026-12-09",
+  "last_article_id": "goosebumps-arrector-pili",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=goosebumps-arrector-pili",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -242,6 +236,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=fatty-alcohol-hair-labels",
       "commit": "8a9a22d0250aed1070b2c035db9767c969df6016",
       "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, FDA/Tham source links and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-09",
+      "pillar": "scalp-physiology",
+      "article_id": "goosebumps-arrector-pili",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=goosebumps-arrector-pili",
+      "commit": "5b74739646884e8b31d297cdcd70bf330cdb8966",
+      "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, Cleveland/NIH source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
