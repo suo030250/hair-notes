@@ -432,3 +432,9 @@
 
 - 發布提交 `5b74739646884e8b31d297cdcd70bf330cdb8966`；[公開文章](https://suo030250.github.io/hair-notes/article.html?id=goosebumps-arrector-pili) 可讀。公開 JSON、Chrome 日常護理分類／搜尋／標題／正文／Cleveland 與 NIH 來源及 320px 無水平溢出均通過。
 - 今日完成，下一支柱為洗護習慣與迷思破除。raw 全文限內部，原有未提交工作保留。
+
+## [2026-12-10] ingest | 每日文章：分岔照護與修剪
+
+- 支柱：洗護習慣與迷思破除；先保存來源及閱讀限制，再新增 Iowa 摘要、回查既有 AAD 摘要、建立主題與文章，更新 Q037、索引、README 與 pending。
+- 分清保護／易整理與移除分岔，不保證恢復原狀；Iowa 特定髮況建議不作通用時程，不提供操作配方。
+- 遠端隔離快照編輯，raw 全文不公開，保留既有工作。

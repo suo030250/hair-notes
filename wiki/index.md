@@ -69,6 +69,8 @@
 
 - [雞皮疙瘩和毛囊有什麼關係？認識立毛肌](topics/goosebumps-arrector-pili.md)：立毛肌、動物研究與人體療效的界線。
 
+- [髮尾分岔，護髮還是修剪？先分清兩件事](topics/split-ends-care-and-trim.md)：分清修剪與保護剩餘髮絲。
+
 ## 綜合分析
 
 - [從美髮知識到 Reels](syntheses/hair-to-reels.md)：將有來源知識轉成腳本的工作流程（seed）。
@@ -155,6 +157,8 @@
 - [Cleveland Clinic 雞皮疙瘩](sources/cleveland-goosebumps.md)：自動反應與觸發因素。
 - [NIH 立毛研究新聞](sources/nih-goosebumps-2020.md)：小鼠機制與全文限制。
 
+- [Iowa 脆弱髮絲衛教](sources/iowa-hair-fragility.md)：髮幹、潤護與修剪的適用情境。
+
 ## 問題與研究
 
 - [研究待辦與矛盾清單](questions/research-backlog.md)：待匯入資料、待驗證主張與研究結果入口。
@@ -165,7 +169,7 @@
 
 ## 網站閱讀版本
 
-已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含三十二篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
+已建立 [Hair Notes 首頁原始檔](../docs/index.html)，包含三十三篇文章、搜尋、分類與關於頁；請依 [README](../README.md) 使用 HTTP 伺服器預覽。已發布至 [公開網站](https://suo030250.github.io/hair-notes/)。
 
 ## 維護與創作入口
 

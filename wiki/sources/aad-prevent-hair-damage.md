@@ -48,3 +48,9 @@ sources: []
 - 另存 [HTML](../../raw/hair/aad-prevent-hair-damage-2026-11-24.html)、[已讀文字](../../raw/hair/comb-web-reader-2026-11-24.json)、[取得／雜湊](../../raw/hair/comb-ingest-2026-11-24.json)。先前版本保留，全文限內部研究，公開自寫摘要與連結。
 - 來源為 AAD 衛教，非單一試驗，樣本、介入、對照不適用；頁面特定資助／利益關係未知。兩頁不是獨立臨床試驗；未觀看嵌入影片或逐一回查底層研究。未評比梳具、個人安全拉力或生髮成效。
 - [溫柔梳髮](../topics/gentle-combing-detangling.md)；清單為溝通提案，不是落髮診斷量表。
+
+## 2026-12-10 分岔與減少傷害回查
+
+- 實際重讀 [10 hair care habits](https://www.aad.org/public/everyday-care/hair-scalp-care/hair/habits-that-damage-hair)：第 2 點潤髮、第 3 點避免毛巾揉搓、第 5 點減少熱度／頻率、第 10 點溫柔梳理與 When to see a dermatologist。沿用既有來源頁，不另創同義摘要；日期及特定資助仍未知，非產品試驗。
+- [今日閱讀副本](../../raw/hair/split-ends-web-reader-2026-12-10.json)、[取得紀錄](../../raw/hair/split-ends-acquisition-2026-12-10.json)；HTML 成功與否及路徑見紀錄，既有 raw 不變。未觀看影片、未視讀圖片，不採通用化學服務間隔或保證修復。
+- [分岔照護](../topics/split-ends-care-and-trim.md)。
