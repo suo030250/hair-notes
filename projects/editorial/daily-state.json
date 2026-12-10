@@ -7,17 +7,11 @@
     "hair-loss-conditions",
     "ingredients-nutrition"
   ],
-  "next_pillar": "routine-myths",
-  "last_published_date": "2026-12-09",
-  "last_article_id": "goosebumps-arrector-pili",
-  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=goosebumps-arrector-pili",
-  "pending": {
-    "date": "2026-12-10",
-    "pillar": "routine-myths",
-    "article_id": "split-ends-care-and-trim",
-    "stage": "validation",
-    "reason": "等待檢查及公開驗證"
-  },
+  "next_pillar": "hair-loss-conditions",
+  "last_published_date": "2026-12-10",
+  "last_article_id": "split-ends-care-and-trim",
+  "last_article_url": "https://suo030250.github.io/hair-notes/article.html?id=split-ends-care-and-trim",
+  "pending": null,
   "history": [
     {
       "date": "2026-11-11",
@@ -250,6 +244,14 @@
       "url": "https://suo030250.github.io/hair-notes/article.html?id=goosebumps-arrector-pili",
       "commit": "5b74739646884e8b31d297cdcd70bf330cdb8966",
       "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, Cleveland/NIH source links and no horizontal overflow at 320px"
+    },
+    {
+      "date": "2026-12-10",
+      "pillar": "routine-myths",
+      "article_id": "split-ends-care-and-trim",
+      "url": "https://suo030250.github.io/hair-notes/article.html?id=split-ends-care-and-trim",
+      "commit": "126c2970bdbccc1786c8a516d5860ab7ac1a51a4",
+      "verification": "Public JSON contains article; headless Chrome verified hair-care category, search, title, body, Iowa/AAD source links and no horizontal overflow at 320px"
     }
   ],
   "automation_id": "hair-notes",
