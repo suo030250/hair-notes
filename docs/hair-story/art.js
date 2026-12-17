@@ -7,24 +7,35 @@ function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(
 function box(x,y,w,h,col,b=edge){r(x+1,y,w-2,h,b);r(x,y+1,w,h-2,b);r(x+1,y+1,w-2,h-2,col);r(x+2,y+1,w-4,1,'#ffffff66');r(x+2,y+h-3,w-4,2,'#55233525')}
 function dot(x,y,d,col){for(let i=-d;i<=d;i++){let w=Math.round(Math.sqrt(d*d-i*i));r(x-w,y+i,2*w+1,1,col)}}
 function sprite(x,y,rows,palette,z=1){rows.split('/').forEach((line,j)=>[...line].forEach((a,i)=>{if(a!=='.')r(x+i*z,y+j*z,z,z,palette[a])}))}
-function person(x,y,n=0,style=0,mood='',walk=false,outfit=0){
+function person(x,y,n=0,style=0,mood='',walk=false,outfit=0,stylist=false){
  const f=hair[n%6],skin='#ffcea4',shirt=[green,pink,blue,light,'#b894ce'][outfit%5],leg=walk?Math.round(Math.sin(t*13)*2):0
  r(x-10,y-2,20,3,'#603f3944')
  for(let i of [-1,1])box(x+i*4-3,y-6+i*leg,6,6,edge)
  y-=Math.abs(leg)+(mood==='好'?Math.round(Math.abs(Math.sin(t*6))*4):0)
- box(x-8,y-17,16,13,shirt);r(x-5,y-14,10,9,deep);r(x-3,y-10,6,3,cream)
+ box(x-8,y-17,16,13,shirt)
+ if(stylist){
+ box(x-6,y-16,12,12,'#283345');r(x-4,y-11,8,5,wood);r(x-3,y-13,1,5,cream);r(x+2,y-14,2,6,blue)
+ }else{r(x-4,y-14,8,2,cream);r(x-2,y-12,4,1,cream);r(x-7,y-8,14,2,'#ffffff55')}
  for(let i of [-1,1]){let a=mood==='忙'?Math.round(3*Math.sin(t*12)*i):0;box(x+i*9-2,y-15+a,5,8,shirt);r(x+i*9-1,y-10+a,3,4,skin)}
  if(!walk)y+=Math.round(Math.sin(t*3+n)*.6)
  if(style===2)for(let j of [-1,1]){dot(x+9*j,y-35,6,edge);dot(x+9*j,y-35,5,f)}
  sprite(x-12,y-37,'...#######../..#hhhhhhh#./.#hllhhhlhh#/#hlhhhhhhhh#/#hhhhhhshhh#/#hhshhssshh#/#hssssssssh#/#hssssssssh#/.#ssssssss#./..#ssssss#../...######...',{'#':edge,h:f,l:['#a46450','#eab16e','#766282','#ee9ab2','#7db4b4','#c498dd'][n%6],s:skin},2)
  for(let i of [-1,1]){
- if(style!==1)for(let k=0;k<(style===3?4:3);k++){let a=style===3?k%2*2:0;dot(x+(10+a)*i,y-22+k*4,3,edge);dot(x+(10+a)*i,y-22+k*4,2,f)}
+ if(style!==1&&style<4)for(let k=0;k<(style===3?4:3);k++){let a=style===3?k%2*2:0;dot(x+(10+a)*i,y-22+k*4,3,edge);dot(x+(10+a)*i,y-22+k*4,2,f)}
  r(x+i*5-1,y-23,2,mood==='好'||t%4<.15?1:3,edge)
  r(x+i*7-1,y-20,3,1,pink)
  if(mood==='氣')r(x+i*4-1,y-25,3,1,edge)
  }
  r(x-1,y-19,3,1,edge)
  if(mood==='好')r(x-1,y-18,3,1,pink)
+ if(style>=4){
+ for(let j=0;j<4;j++){let u=x-10+j*5,v=y-35-(j+style)%3;dot(u,v,4,edge);dot(u,v,3,f);r(u-1,v-2,2,1,wood)}
+ if(style===5){for(let u of [-5,5])box(x+u-4,y-25,8,6,'#98bcc5');r(x-1,y-24,3,1,edge)}
+ }
+ if(stylist){
+ box(x-13,y-39,26,6,'#293747');box(x-10,y-43,19,6,'#39495c');r(x-6,y-38,12,2,light)
+ r(x+6,y-36,2,4,cream);r(x+4,y-35,6,2,cream)
+ }
  if(style===0){r(x+5,y-30,6,2,light);r(x+7,y-32,2,6,light)}
 }
 function plant(x,y){
@@ -74,7 +85,7 @@ function picture(w,h,z,paint){
  let a=document.createElement('canvas');a.width=w;a.height=h;a.style.width=w*z+'px'
  let old=c;c=a.getContext('2d');paint();c=old;return a
 }
-function portrait(n,s,m=''){return picture(36,45,2,()=>person(18,44,n,s,m,false,n))}
+function portrait(n,s,m='',stylist=false,outfit=n){return picture(36,46,2,()=>person(18,44,n,s,m,false,outfit,stylist))}
 function icon(i){return picture(24,24,1.3,()=>{
  if(i%6===0){for(let j=0;j<2;j++){dot(6+j*11,18,4,edge);dot(6+j*11,18,2,pink);for(let k=0;k<13;k++)r(5+(j?12-k:k),2+k,3,2,deep)}}
  if(i%6===1){box(3,7,18,15,wood);box(7,12,6,10,cream);for(let k=0;k<5;k++)box(2+k*4,3,5,8,k%2?pink:cream)}

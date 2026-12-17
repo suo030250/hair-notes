@@ -1,5 +1,22 @@
 const $=s=>document.querySelector(s),dlg=$('dialog'),nav=$('nav'),line=$('#line'),hud=$('#hud')
-const services=['洗頭','剪髮','染髮','燙髮','造型','護髮'],wants=['洗去運動後的汗水','剪成短髮','染成莓果粉','燙成捲髮','做蓬鬆造型','讓髮尾好梳理']
+const services=['洗頭','剪髮','染髮','燙髮','造型','護髮'] 
+const requests=[['洗頭，先去油再洗淨','做兩遍洗髮，洗去運動後的油汗'],['剪到及肩','剪成短髮'],['染成蜂蜜棕','染成莓果粉','染成深海藍'],['燙成直髮','燙成捲髮'],['做自然造型','做蓬鬆造型'],['用潤髮乳護髮','做護髮膜護理']]
+const randomIndex=n=>Math.floor(Math.random()*n)
+function shuffle(list){
+ for(let i=list.length-1;i>0;i--){const j=randomIndex(i+1);[list[i],list[j]]=[list[j],list[i]]}
+ return list
+}
+function appointment(){
+ if(S.order)return S.order
+ if(!S.queue?.length){
+ S.queue=shuffle([0,1,2,3,4,5])
+ if(S.queue[0]===S.previous)[S.queue[0],S.queue[1]]=[S.queue[1],S.queue[0]]
+ }
+ if(!S.visitors?.length)S.visitors=shuffle([0,2,4]).flatMap((v,i)=>shuffle([v,v+1]))
+ const k=S.queue.shift()
+ S.order={k,id:S.visitors.shift(),pick:randomIndex(requests[k].length),age:19+randomIndex(32)}
+ return S.order
+}
 const storeItems=['銀刃剪刀','微風吹風機','紫絨座椅','水藍洗頭台','雙丸子造型','薰衣草髮色','櫻花壁紙','綠植組','粉色制服','擴建側廳']
 const key='hair-story.1',local=location.origin==='http://127.0.0.1:8771'
 let S,G,mode='title',pos=[153,139],dest=pos,guest=[195,221],route=[],generation=0,toastTimer,audio,beat=0,volume=.12
@@ -38,14 +55,14 @@ function create(){
  info('選擇設計師');let pick=0,q=row()
  for(let i=0;i<4;i++){
  let h=btn(q,'',()=>{pick=i;[...q.children].forEach((x,j)=>x.className=i===j?'selected':'')},i?'':'selected')
- h.append(portrait(i,i));h.ariaLabel='角色'+(i+1)}
+ h.append(portrait(i,i,"",true));h.ariaLabel='角色'+(i+1)}
  info(local?'本機使用 Gemma 3 4B，可在設定關閉。':'預設離線遊玩。設定中可選用瀏覽器 AI。')
  btn(dlg,'開始營業',()=>start({name:a.value.trim()||'小葵',shop:b.value.trim()||'晴日髮廊',pick,day:1,total:0,num:0,money:200,income:0,xp:0,rep:0,sum:0,right:0,items:[],cards:[],perfect:0,ai:local,music:true,volume:.12}),'primary')
  btn(dlg,'返回',title)
 }
 function help(){
  popup('新手手冊')
- info('點地板移動，點等候區的客人或「接待」開始。詢問需求，選擇服務後依提示點三下，立即欣賞前後對比。')
+ info('點地板移動，點等候區的客人或「接待」開始。詢問需求，選好工具後，用手指或滑鼠在頭髮上操作。看上方進度補齊沒做完的位置。洗頭要搓洗、沖水各兩次。')
  info('每日三位客人，最後一位有特別要求。答對題目收集圖鑑，集滿三顆心可發現隱藏成就。店內設備可以點選。')
  info('每位客人結帳後存檔，中途離開從本次接待前繼續。金額、耐心與愛心均為遊戲設定。')
  btn(dlg,'知道了',closePanel)
@@ -63,9 +80,10 @@ function bar(msg){
  const a=btn(nav,name,fn,i?'':'primary');a.prepend(icon(i))})
 }
 function enter(){
- if(busy)stopAI();mode='shop';closePanel();save();generation++
- const k=S.total%6,special=S.num===2
- G={k,request:k,special,name:['小夏','阿森','梨花','美月','小光','安安'][k],age:21+k*3,job:['舞者','攝影師','花藝師','插畫家','咖啡師','編輯'][k],nature:['活潑','慢熟','開朗','細心','直率','溫柔'][k],quality:k%2?'細軟直髮':'粗硬捲髮',scalp:k%2?'容易出油':'偏乾',history:k%2?'曾染髮':'沒有染燙',budget:special?230:150,want:wants[k],need:special?'明天要拍照，請留意我想要的效果':'想在家輕鬆整理',patience:100,sat:0,n:k%3,style:k===1?0:k===4?1:k%3,card:cardFor(k),errors:0}
+ if(busy)stopAI();mode='shop';closePanel();generation++
+ const {k,id,pick,age}=appointment(),special=S.num===2
+ save()
+ G={k,request:k,target:pick,special,male:!!(id%2),name:['小夏','阿森','梨花','浩宇','安安','小光'][id],age,job:['舞者','攝影師','花藝師','插畫家','咖啡師','編輯'][id],nature:['活潑','慢熟','開朗','細心','直率','溫柔'][id],quality:id%3?'細軟直髮':'粗硬捲髮',scalp:id%3?'容易出油':'偏乾',history:id>2?'曾染髮':'沒有染燙',budget:special?230:150,want:requests[k][pick],need:special?'明天要拍照，請留意我想要的效果':'想在家輕鬆整理',patience:100,sat:0,n:[0,2,1,0,2,1][id],style:[0,4,2,5,3,1][id],card:cardFor(k),errors:0}
  guest=[195,222];route=[[195,151],[54,151],[54,142]]
  bar('第 '+(S.num+1)+' / 3 位　'+(special?'特別來賓！':'')+'客人來了，點「接待」聽聽需求。')
  if(S.ai)prepare(G)
@@ -75,14 +93,14 @@ function frame(ms){
  function move(a,b){let d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<1.6)return false
  for(let i=0;i<2;i++)a[i]+=(b[i]-a[i])/d*1.55
  return true}
- if(!S){person(55,142,2,3,'好');person(120,118,3,2);person(175,153,0,0,'忙');person(322,158,1,1,'',false,2)}
+ if(!S){person(55,142,2,3,'好');person(120,118,2,4);person(175,153,0,0,'忙',false,0,true);person(322,158,1,1,'',false,2)}
  else{
  if(route.length&&!move(guest,route[0]))route.shift()
  if(G){
- person(...guest,G.n,G.style,G.mood||'',!!route.length,2)
+ person(...guest,G.n,G.style,G.mood||'',!!route.length,G.male?2:1)
  if(mode==='shop'&&!route.length){let y=guest[1]-57+Math.round(Math.sin(t*4)*2);box(guest[0]-6,y,13,15,light);r(guest[0]-1,y+3,3,5,edge);r(guest[0]-1,y+10,3,2,edge)}}
  let walking=move(pos,dest)
- person(...pos,owned(5)?5:S.pick,owned(4)?2:S.pick,mode==='work'?'忙':'',walking,owned(8)?1:S.pick)
+ person(...pos,owned(5)?5:S.pick,owned(4)?2:S.pick,mode==='work'?'忙':'',walking,owned(8)?1:S.pick,true)
  }
  requestAnimationFrame(frame)
 }
@@ -98,8 +116,8 @@ room.onclick=e=>{
 function consult(){
  if(mode!=='shop')return
  const g=G
- popup((g.special?'特別來賓　':'')+g.name+'　'+g.age+' 歲')
- let a=row();a.append(portrait(g.n,g.style,g.errors?'氣':''))
+ popup((g.special?'特別來賓　':'')+g.name+(g.male?' 先生':' 女士')+'　'+g.age+' 歲')
+ let a=row();a.append(portrait(g.n,g.style,'',false,g.male?2:1))
  info(g.nature+'的'+g.job+'　預算 '+g.budget+' 金幣',a)
  info([g.quality,g.scalp,g.history,'耐心 '+g.patience].join(' ／ '))
  if(!g.asked){
@@ -154,12 +172,12 @@ function finish(){
  const bonus=(g.k===1&&owned(0)||g.k===4&&owned(1))?15:0
  const cash=bonus+Math.round(g.budget*g.sat/100)+(owned(9)?20:0)+(S.num===2?60:0)
  const before=level()
- S.money+=cash;S.income+=cash;S.num++;S.total++;S.xp+=Math.round(g.sat*.65);S.rep+=Math.floor(g.sat/15);S.sum+=g.sat
+ S.previous=g.request;S.order=null;S.money+=cash;S.income+=cash;S.num++;S.total++;S.xp+=Math.round(g.sat*.65);S.rep+=Math.floor(g.sat/15);S.sum+=g.sat
  if(g.sat===100)S.perfect++
  if(g.correct){S.right++;if(!S.cards.includes(g.card))S.cards.push(g.card)}
  save();mode='result'
  popup(g.sat>=75?'今天的造型完成了':'這次還可以更好')
- dlg.append(portrait(g.n,g.style,g.mood))
+ dlg.append(portrait(g.n,g.style,g.mood,false,g.male?2:1))
  info(g.result+'　'+g.hearts+' / 3 顆心　收入 +'+cash+(S.num===3?'（含每日任務）':''))
  info((g.correct?'獲得圖鑑卡　'+cards[g.card][1]:'下回再挑戰知識卡')+(level()>before?'　升級！Lv.'+level():''))
  sound(988,.3);if(level()>before){dlg.querySelector('h2').animate([{transform:'scale(.85)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],600);setTimeout(()=>sound(1318,.5),180)}

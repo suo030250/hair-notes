@@ -42,7 +42,7 @@ async function ask(task,content){
  }
 }
 async function prepare(g){
- const s=await ask('生成客人',local?'創作一位成年沙龍客人，今天想'+g.want+'。用 JSON 回答。name 是中文暱稱，job 是職業，nature 是個性，story 是一句第一人稱的生活情境和造型期待，各欄請簡短。':'你是'+g.job+'。你想'+g.want+'。用「我」開頭寫一句來店的原因，限二十字。')
+ const s=await ask('生成客人',local?'創作一位成年'+(g.male?'男':'女')+'客人，今天想'+g.want+'。用 JSON 回答。name 是中文暱稱，job 是職業，nature 是個性，story 是一句第一人稱的生活情境和造型期待，各欄請簡短。':'你是'+(g.male?'男':'女')+g.job+'。你想'+g.want+'。用「我」開頭寫一句來店的原因，限二十字。')
  if(g!==G||!S?.ai||aiState==='離線模式')return
  let parts=[]
  if(local){try{const {name,job,nature,story}=JSON.parse(s);parts=[name,job,nature,story].map(x=>x.trim())}catch{}}
