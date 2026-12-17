@@ -45,7 +45,7 @@ function create(){
 }
 function help(){
  popup('新手手冊')
- info('點地板移動，點等候區的客人或「接待」開始。詢問需求，選對服務，再依提示在髮絲上滑動。操作低於 60 分可重試。')
+ info('點地板移動，點等候區的客人或「接待」開始。詢問需求，選對服務，再依提示在髮絲上滑動。洗頭沖淨就過關，其他服務低於 60 分可重試。')
  info('每日三位客人，最後一位有特別要求。答對題目收集圖鑑，滿分可發現隱藏成就。店內設備可以點選。')
  info('每位客人結帳後存檔，中途離開從本次接待前繼續。金額、距離、耐心與分數均為遊戲設定。')
  btn(dlg,'知道了',closePanel)
@@ -102,18 +102,14 @@ function consult(){
  let a=row();a.append(portrait(g.n,g.style,g.errors?'氣':''))
  info(g.nature+'的'+g.job+'　預算 '+g.budget+' 金幣',a)
  info([g.quality,g.scalp,g.history,'耐心 '+g.patience].join(' ／ '))
+ if(!g.asked){
+ btn(dlg,'請問今天要做什麼項目呢？',()=>{g.asked=true;consult()},'primary')
+ btn(dlg,'回到店裡',closePanel)
+ return
+ }
+ info('設計師：「請問今天要做什麼項目呢？」')
  info((g.ai?(local?'AI 客人　':'AI 情境　'):'離線劇情　')+'「'+(g.story||'今天來換個心情。')+'我想'+g.want+'。」')
  info(g.need)
- const q=field('問問客人（請勿輸入個資）','')
- q.maxLength=70
- let reply=info('')
- btn(dlg,'詢問',async()=>{
- if(!q.value.trim())return
- if(S.ai&&busy){reply.textContent='模型仍在準備，請稍後再問，或直接選擇服務。';return}
- reply.textContent='正在傾聽…'
- const ans=await ask('客人對話','扮演'+g.name+'，需求是'+g.want+'，'+g.need+'。只談自己的生活與偏好，用一句話回答這段資料：'+JSON.stringify(q.value))
- reply.textContent=ans?'AI 客人　'+ans:'離線劇情　'+g.need+'，這次想'+g.want+'。'
- })
  const warn=info('請選擇服務')
  const list=row(dlg,'grid')
  services.forEach((s,i)=>btn(list,s,()=>{
@@ -153,7 +149,7 @@ function settings(){
 }
 function finish(score){
  const g=G
- g.sat=Math.max(0,Math.min(100,Math.round(score*.7+g.patience*.1+(g.correct?20:0)-(g.special&&score<85?15:0))))
+ g.sat=Math.max(0,Math.min(100,Math.round((score===null?70:score*.7)+g.patience*.1+(g.correct?20:0)-(g.special&&score!==null&&score<85?15:0))))
  const cash=Math.round(g.budget*g.sat/100)+(owned(9)?20:0)+(S.num===2?60:0)
  const before=level()
  S.money+=cash;S.income+=cash;S.num++;S.total++;S.xp+=Math.round(g.sat*.65);S.rep+=Math.floor(g.sat/15);S.sum+=g.sat
@@ -164,11 +160,11 @@ function finish(score){
  let pair=row();pair.append(portrait(g.n,g.style));el(pair,'span','服務前　→　服務後')
  g.style=[2,1,g.style,3,0,1][g.k];if(g.k===2)g.n=3
  g.mood=g.sat>=75?'好':'氣';pair.append(portrait(g.n,g.style,g.mood))
- info('操作 '+score+'　滿意度 '+g.sat+'%　收入 +'+cash+(S.num===3?'（含每日任務）':''))
+ info((score===null?'洗頭完成':'操作 '+score)+'　滿意度 '+g.sat+'%　收入 +'+cash+(S.num===3?'（含每日任務）':''))
  info((g.correct?'獲得圖鑑卡　'+cards[g.card][1]:'下回再挑戰知識卡')+(level()>before?'　升級！Lv.'+level():''))
  sound(988,.3);if(level()>before){dlg.querySelector('h2').animate([{transform:'scale(.85)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],600);setTimeout(()=>sound(1318,.5),180)}
  const p=info('離線評語　'+(g.sat>=75?'正合我意，下次見！':'下次請再確認我的需求。'))
- ask('服務評價','你是客人，做了'+services[g.k]+'，滿意度'+g.sat+'/100，操作'+score+'。用一句口語評價服務。').then(a=>{if(a)p.textContent='AI 評語　'+a})
+ ask('服務評價','你是客人，做了'+services[g.k]+'，滿意度'+g.sat+'/100'+(score===null?'，洗頭不計分':'，操作'+score)+'。用一句口語評價服務。').then(a=>{if(a)p.textContent='AI 評語　'+a})
  btn(dlg,'到櫃台結帳',()=>{
  closePanel();route=[[guest[0],145],[129,145],[129,195],[195,195],[195,245]];dest=[102,193];line.textContent='客人正在結帳，謝謝光臨！'
  let id=setInterval(()=>{if(!route.length){clearInterval(id);S.num===3?summary():enter()}},60)

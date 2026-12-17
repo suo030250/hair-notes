@@ -2,10 +2,10 @@
 function mini(){
  const k=G.k
  popup(services[k]+'練習室')
- const hints=['從左往右在每一束上來回搓出泡泡，再滑過七束沖淨。','沿虛線慢慢橫剪，越靠近線得分越高。','先挑莓果粉，再從上到下刷滿每一束。','選大捲，依數字從左到右由髮尾往上捲。','在下方綠帶左右移動吹風機，太近或停留太久會扣分。','依髮質選擇潤髮位置，再滑過每束目標區。']
- info(hints[k]+'　'+(k===5?G.quality:'')+'　60 分過關。')
+ const hints=['點或滑過七束頭髮起泡，再滑過一次沖淨。順序不限，洗完就過關！','沿虛線慢慢橫剪，越靠近線得分越高。','先挑莓果粉，再從上到下刷滿每一束。','選大捲，依數字從左到右由髮尾往上捲。','在下方綠帶左右移動吹風機，太近或停留太久會扣分。','依髮質選擇潤髮位置，再滑過每束目標區。']
+ info(hints[k]+'　'+(k===5?G.quality:'')+(k===0?'':'　60 分過關。'))
  const options=[[],[],['蜂蜜棕','莓果粉','深海藍'],['小捲','大捲'],[],['髮尾為主','整段髮絲']][k]
- let choice=-1,errors=0,phase=0,last=-1,started=0,active=false,done=false,x=80,y=126,prevY=0
+ let choice=-1,errors=0,phase=0,last=-1,started=0,active=false,done=false,x=80,y=126
  let data=Array(7).fill(0),marks=Array.from({length:7},()=>new Set()),cuts=Array(7).fill(0),total=0
  if(options.length){const q=row();options.forEach((s,i)=>btn(q,s,()=>{choice=i;[...q.children].forEach((a,j)=>a.className=i===j?'selected':'')}))}
  const a=el(dlg,'canvas');a.width=210;a.height=147;a.id='work';a.ariaLabel=hints[k]
@@ -19,7 +19,7 @@ function mini(){
  const X=35+20*j,Y=32+Math.abs(3-j)*3,H=(k===1&&data[j]?cuts[j]:109)-Y
  let col=k===2&&data[j]?[hair[1],hair[3],hair[4]][choice]:hair[G.n]
  box(X,Y,20,H,k===2?hair[G.n]:col);r(X+3,Y+4,3,H-11,'#ffffff35');r(X+12,Y+7,2,H-10,'#0002')
- if(k===0&&data[j]&&!phase)for(let u=0;u<7*data[j];u++){dot(X+4+u%3*5,Y+5+u*8,6,blue);dot(X+3+u%3*5,Y+4+u*8,4,cream)}
+ if(k===0&&(phase?!data[j]:data[j]))for(let u=0;u<7;u++){dot(X+4+u%3*5,Y+5+u*8,6,blue);dot(X+3+u%3*5,Y+4+u*8,4,cream)}
  if(k===1&&!data[j]){r(X,87,8,2,cream);r(X+10,87,8,2,cream)}
  if(k===2)for(const m of marks[j]){r(X+1,41+m*16,18,16,col);r(X+4,41+m*16,2,16,'#ffffff38')}
  if(k===3){if(data[j]){box(X,50,20,choice?25:14,pink);r(X+5,52,3,10,cream)}else{c.fillStyle=cream;c.font='bold 11px sans-serif';c.fillText(j+1,X+7,98)}}
@@ -44,7 +44,7 @@ function mini(){
  if(k===4&&j!==last){started=performance.now();last=j}
  if(data[j]===1)return
  if(k!==4&&y>110)return
- if(k===0){if(!phase&&data[j]===0&&j>0&&data[j-1]<1){errors+=Math.min(9,50-errors);hint.textContent="順著髮束慢慢搓，跳過太多會扣分。"}if(phase)data[j]=1;else if(Math.abs(y-prevY)>3||last!==j)data[j]=Math.min(1,data[j]+.25)}
+ if(k===0)data[j]=1
  if(k===1){if(y<58)return;cuts[j]=Math.round(y);errors+=Math.abs(y-88)*.53;data[j]=1}
  if(k===2||k===5){
  const m=Math.floor((y-41)/16),min=k===5&&G.quality.includes('細')?3:0
@@ -62,13 +62,18 @@ function mini(){
  }
  if((k===2||k===3||k===5)&&data[j]===1&&choice!==(k===5&&G.quality.includes('細')?0:1))errors+=10
  if(data[j]===1)sound(k===1?1250:k===4?130:580,k===4?.18:.05,k===1?'square':'triangle')
- last=j;prevY=y
+ last=j
  total=data.reduce((n,v)=>n+v,0)
  progress.value=k===0?(phase*7+total)/2:total
  hint.textContent=(k===0?(phase?'沖水':'搓泡'):'完成')+'　'+data.filter(v=>v===1).length+' / 7'
  if(total===7&&k===0&&!phase){phase=1;data.fill(0);hint.textContent='泡泡搓好了！滑過髮束沖水。'}
  else if(total===7){
  done=true;active=false
+ if(k===0){
+ hint.textContent='洗頭完成！七束都沖乾淨了。'
+ const next=btn(dlg,'聽聽客人的問題',()=>quiz(null),'primary')
+ draw();next.scrollIntoView({block:'nearest'});return
+ }
  const score=Math.min(100,Math.max(0,Math.round(100-errors+((k===1&&owned(0)||k===4&&owned(1))?8:0))))
  hint.textContent=score+' 分　'+(score>=60?'操作完成！':'再試一次，留意客人需求和操作提示。')
  btn(dlg,score>=60?'聽聽客人的問題':'重新挑戰',()=>score>=60?quiz(score):mini(),'primary')
@@ -81,5 +86,5 @@ function mini(){
  const timer=setInterval(()=>{if(!a.isConnected||done)return clearInterval(timer)
  if(active&&k===4&&performance.now()-started>850){errors+=8;started=performance.now();hint.textContent='停留太久，快移動！'}},100)
  draw()
- btn(dlg,'重練這一關',mini)
+ if(k!==0)btn(dlg,'重練這一關',mini)
 }
