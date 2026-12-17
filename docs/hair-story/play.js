@@ -2,7 +2,7 @@
 function mini(){
  const k=G.k
  popup(services[k]+'練習室')
- const hints=['在每一束上來回搓出泡泡，再滑過七束沖淨。','沿虛線慢慢橫剪，越靠近線得分越高。','先挑莓果粉，再從上到下刷滿每一束。','選大捲，依數字從左到右由髮尾往上捲。','在下方綠帶左右移動吹風機，太近或停留太久會扣分。','依髮質選擇潤髮位置，再滑過每束目標區。']
+ const hints=['從左往右在每一束上來回搓出泡泡，再滑過七束沖淨。','沿虛線慢慢橫剪，越靠近線得分越高。','先挑莓果粉，再從上到下刷滿每一束。','選大捲，依數字從左到右由髮尾往上捲。','在下方綠帶左右移動吹風機，太近或停留太久會扣分。','依髮質選擇潤髮位置，再滑過每束目標區。']
  info(hints[k]+'　'+(k===5?G.quality:'')+'　60 分過關。')
  const options=[[],[],['蜂蜜棕','莓果粉','深海藍'],['小捲','大捲'],[],['髮尾為主','整段髮絲']][k]
  let choice=-1,errors=0,phase=0,last=-1,started=0,active=false,done=false,x=80,y=126,prevY=0
@@ -18,10 +18,10 @@ function mini(){
  for(let j=0;j<7;j++){
  const X=35+20*j,Y=32+Math.abs(3-j)*3,H=(k===1&&data[j]?cuts[j]:109)-Y
  let col=k===2&&data[j]?[hair[1],hair[3],hair[4]][choice]:hair[G.n]
- box(X,Y,20,H,col);r(X+3,Y+4,3,H-11,'#ffffff35');r(X+12,Y+7,2,H-10,'#0002')
+ box(X,Y,20,H,k===2?hair[G.n]:col);r(X+3,Y+4,3,H-11,'#ffffff35');r(X+12,Y+7,2,H-10,'#0002')
  if(k===0&&data[j]&&!phase)for(let u=0;u<7*data[j];u++){dot(X+4+u%3*5,Y+5+u*8,6,blue);dot(X+3+u%3*5,Y+4+u*8,4,cream)}
  if(k===1&&!data[j]){r(X,87,8,2,cream);r(X+10,87,8,2,cream)}
- if(k===2)for(const m of marks[j])r(X+1,41+m*16,18,16,col)
+ if(k===2)for(const m of marks[j]){r(X+1,41+m*16,18,16,col);r(X+4,41+m*16,2,16,'#ffffff38')}
  if(k===3){if(data[j]){box(X,50,20,choice?25:14,pink);r(X+5,52,3,10,cream)}else{c.fillStyle=cream;c.font='bold 11px sans-serif';c.fillText(j+1,X+7,98)}}
  if(k===5){for(let m=G.quality.includes('細')?3:0;m<4;m++)r(X+3,43+m*16,14,12,marks[j].has(m)?cream:'#fffa') }
  r(X+1,16,18,5,edge);r(X+2,17,16*data[j],3,green)
@@ -44,7 +44,7 @@ function mini(){
  if(k===4&&j!==last){started=performance.now();last=j}
  if(data[j]===1)return
  if(k!==4&&y>110)return
- if(k===0){if(phase)data[j]=1;else if(Math.abs(y-prevY)>3||last!==j)data[j]=Math.min(1,data[j]+.25)}
+ if(k===0){if(!phase&&data[j]===0&&j>0&&data[j-1]<1){errors+=Math.min(9,50-errors);hint.textContent="順著髮束慢慢搓，跳過太多會扣分。"}if(phase)data[j]=1;else if(Math.abs(y-prevY)>3||last!==j)data[j]=Math.min(1,data[j]+.25)}
  if(k===1){if(y<58)return;cuts[j]=Math.round(y);errors+=Math.abs(y-88)*.53;data[j]=1}
  if(k===2||k===5){
  const m=Math.floor((y-41)/16),min=k===5&&G.quality.includes('細')?3:0

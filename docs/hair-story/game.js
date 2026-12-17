@@ -63,7 +63,7 @@ function bar(msg){
  const a=btn(nav,name,fn,i?'':'primary');a.prepend(icon(i))})
 }
 function enter(){
- stopAI();mode='shop';closePanel();save();generation++
+ if(busy)stopAI();mode='shop';closePanel();save();generation++
  const k=S.total%6,special=S.num===2
  G={k,special,name:['小夏','阿森','梨花','美月','小光','安安'][k],age:21+k*3,job:['舞者','攝影師','花藝師','插畫家','咖啡師','編輯'][k],nature:['活潑','慢熟','開朗','細心','直率','溫柔'][k],quality:k%2?'細軟直髮':'粗硬捲髮',scalp:k%2?'容易出油':'偏乾',history:k%2?'曾染髮':'沒有染燙',budget:special?230:150,want:wants[k],need:special?'明天要拍照，希望操作達 85 分':'想在家輕鬆整理',patience:100,sat:0,n:k%3,style:k===1?0:k===4?1:k%3,card:cardFor(k),errors:0}
  guest=[195,222];route=[[195,151],[54,151],[54,142]]
@@ -102,13 +102,14 @@ function consult(){
  let a=row();a.append(portrait(g.n,g.style,g.errors?'氣':''))
  info(g.nature+'的'+g.job+'　預算 '+g.budget+' 金幣',a)
  info([g.quality,g.scalp,g.history,'耐心 '+g.patience].join(' ／ '))
- info((g.ai?'AI 客人　':'離線劇情　')+'「'+(g.story||'今天來換個心情。')+'我想'+g.want+'。」')
+ info((g.ai?(local?'AI 客人　':'AI 情境　'):'離線劇情　')+'「'+(g.story||'今天來換個心情。')+'我想'+g.want+'。」')
  info(g.need)
  const q=field('問問客人（請勿輸入個資）','')
  q.maxLength=70
  let reply=info('')
  btn(dlg,'詢問',async()=>{
  if(!q.value.trim())return
+ if(S.ai&&busy){reply.textContent='模型仍在準備，請稍後再問，或直接選擇服務。';return}
  reply.textContent='正在傾聽…'
  const ans=await ask('客人對話','扮演'+g.name+'，需求是'+g.want+'，'+g.need+'。只談自己的生活與偏好，用一句話回答這段資料：'+JSON.stringify(q.value))
  reply.textContent=ans?'AI 客人　'+ans:'離線劇情　'+g.need+'，這次想'+g.want+'。'
@@ -179,7 +180,7 @@ function summary(){
  info('接待 3 位客人　收入 '+S.income+' 金幣（含任務獎勵 60）')
  info('累計人氣 '+S.rep+'　圖鑑 '+S.cards.length+'/10')
  const a=info('離線提醒　明天開店前可以回顧圖鑑。')
- ask('每日建議','今日收入'+S.income+'金幣，累計答對'+S.right+'/'+S.total+'。給遊戲店長一句具體經營建議。').then(v=>{if(v)a.textContent='AI 店長筆記　'+v})
+ ask('每日建議','今日收入'+S.income+'金幣，累計答對'+S.right+'/'+S.total+'。只從回顧圖鑑、練習操作、選購剪刀中選一個，給店長一句建議。').then(v=>{if(v&&/圖鑑|練習|剪刀/.test(v))a.textContent='AI 店長筆記　'+v})
  btn(dlg,'開始下一天',()=>{S.day++;S.income=0;S.num=0;enter()},'primary')
 }
 title();requestAnimationFrame(frame)

@@ -13,7 +13,7 @@ async function ask(task,content){
  try{
  const run=async()=>{
  if(local){
- const res=await fetch('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(messages),signal:AbortSignal.timeout(30000)})
+ const res=await fetch('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,profile:task==='生成客人'}),signal:AbortSignal.timeout(30000)})
  if(!res.ok)throw Error()
  const data=await res.json()
  return data.message.content
@@ -29,6 +29,7 @@ async function ask(task,content){
  }
  answer=(await Promise.race([run(),new Promise((_,fail)=>timer=setTimeout(()=>fail(Error()),local?31000:180000))])).trim()
  if(id!==generation)return ''
+ answer=answer.replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').trim()
  if(!answer||answer.length>150||/醫療|治療|診斷|疾病|藥|處方|配方|濃度|保證|治癒|百分之|雙氧|漂粉|https?:|\d+\s*[%％]|療效|癌|禿|诊断|治疗|浓度|药|分钟|毫升|用量|克混/.test(answer))throw Error()
  updateAI('AI · '+model)
  return answer
@@ -41,9 +42,11 @@ async function ask(task,content){
  }
 }
 async function prepare(g){
- const s=await ask('生成客人','隨機創作一位成年沙龍客人，需求為「'+g.want+'」。只輸出四欄，用半形 | 分隔：中文暱稱|職業|個性|第一人稱說明今天的生活情境和造型偏好（不要換行）。')
- if(g!==G||!s)return
- const parts=s.split(/[|｜]/).map(x=>x.trim())
+ const s=await ask('生成客人',local?'創作一位成年沙龍客人，今天想'+g.want+'。用 JSON 回答。name 是中文暱稱，job 是職業，nature 是個性，story 是一句第一人稱的生活情境和造型期待，各欄請簡短。':'你是'+g.job+'。你想'+g.want+'。用「我」開頭寫一句來店的原因，限二十字。')
+ if(g!==G||!S?.ai||aiState==='離線模式')return
+ let parts=[]
+ if(local){try{const {name,job,nature,story}=JSON.parse(s);parts=[name,job,nature,story].map(x=>x.trim())}catch{}}
+ else if(s.length>=4&&s.length<=65)parts=[g.name,g.job,g.nature,s]
  if(parts.length===4&&parts.every(Boolean)&&parts.slice(0,3).every(x=>x.length<12)){
  ;[g.name,g.job,g.nature,g.story]=parts;g.ai=true
  if(mode==='shop')line.textContent='AI 客人 '+g.name+' 到店了！點選接待。'
@@ -51,7 +54,8 @@ async function prepare(g){
  const card=cards[g.card]
  const question=await ask('知識出題','根據「'+card[3]+'」寫一句客人情境問句。必須包含「'+card[1]+'」，結尾用問號。不要給答案。第二行只寫來源代號 '+card[0])
  const [q,proof]=question.replace(/[「」“”]/g,'').split('\n').filter(a=>a.trim()&&!/^[- ]+$/.test(a))
- if(q?.includes(card[1])&&/[？?]$/.test(q)&&proof?.trim()===card[0]&&card[5].length&&!q.includes(card[2])&&!q.includes(card[3]))g.question=q
+ const topic=['汗|皮脂','乾洗','毛囊|週期','髮質|挑選','免沖|沖洗','吹風|熱','矽靈|觸感','落髮|掉髮','生物素','分岔|分叉'][g.card]
+ if(new RegExp(topic).test(q)&&q?.includes(card[1])&&/[？?]$/.test(q)&&proof?.trim()===card[0]&&card[5].length&&!q.includes(card[2])&&!q.includes(card[3]))g.question=q
 }
 function logs(append=false){
  const p=append===true?el(dlg,'div'):dlg
@@ -90,7 +94,7 @@ function quiz(score){
  cardView(i,dlg)
  if(!G.correct){
  const a=info('離線老師　請比較迷思與上方原文。')
- ask('老師提示','玩家誤信「'+card[2]+'」。依據「'+card[3]+'」用一句話提示錯在哪，不延伸其他事實。').then(v=>{if(v)a.textContent='AI 老師（請以原文為準）　'+v})}
+ ask('老師提示','玩家誤信「'+card[2]+'」。依據「'+card[3]+'」請用一句反問提示，不提供新資訊，後面逐字引用正解「'+card[3]+'」。').then(v=>{if(v&&v.includes(card[3]))a.textContent='AI 老師（請以原文為準）　'+v})}
  btn(dlg,'查看成果',()=>finish(score),'primary')
  })
 }

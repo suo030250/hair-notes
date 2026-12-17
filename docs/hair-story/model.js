@@ -8,7 +8,7 @@ onmessage=async({data})=>{
  device:'wasm',dtype:'q4',progress_callback:p=>{
  if(p.file?.endsWith('.onnx')&&p.progress)postMessage({progress:Math.floor(p.progress)})}})
  postMessage({progress:100})
- const result=await generator(data,{do_sample:false,max_new_tokens:96,return_full_text:false})
+ const result=await generator(data,{do_sample:false,max_new_tokens:52,return_full_text:false})
  postMessage({text:result[0].generated_text.at(-1).content})
  }catch(e){postMessage({error:String(e)})}
 }
