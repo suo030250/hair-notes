@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),dlg=$('dialog'),nav=$('nav'),line=$('#line'),hud=$('#hud')
-const services=['洗頭','剪髮','染髮','燙髮','吹髮','護髮'],wants=['洗去運動後的汗水','修短髮尾','染成莓果粉','想要大捲','吹出蓬鬆感','讓髮尾好梳理']
+const services=['洗頭','剪髮','染髮','燙髮','造型','護髮'],wants=['洗去運動後的汗水','剪成短髮','染成莓果粉','燙成捲髮','做蓬鬆造型','讓髮尾好梳理']
 const storeItems=['銀刃剪刀','微風吹風機','紫絨座椅','水藍洗頭台','雙丸子造型','薰衣草髮色','櫻花壁紙','綠植組','粉色制服','擴建側廳']
 const key='hair-story.1',local=location.origin==='http://127.0.0.1:8771'
 let S,G,mode='title',pos=[153,139],dest=pos,guest=[195,221],route=[],generation=0,toastTimer,audio,beat=0,volume=.12
@@ -45,9 +45,9 @@ function create(){
 }
 function help(){
  popup('新手手冊')
- info('點地板移動，點等候區的客人或「接待」開始。詢問需求，選對服務，再依提示在髮絲上滑動。洗頭沖淨就過關，其他服務低於 60 分可重試。')
- info('每日三位客人，最後一位有特別要求。答對題目收集圖鑑，滿分可發現隱藏成就。店內設備可以點選。')
- info('每位客人結帳後存檔，中途離開從本次接待前繼續。金額、距離、耐心與分數均為遊戲設定。')
+ info('點地板移動，點等候區的客人或「接待」開始。詢問需求，選擇服務後依提示點三下，立即欣賞前後對比。')
+ info('每日三位客人，最後一位有特別要求。答對題目收集圖鑑，集滿三顆心可發現隱藏成就。店內設備可以點選。')
+ info('每位客人結帳後存檔，中途離開從本次接待前繼續。金額、耐心與愛心均為遊戲設定。')
  btn(dlg,'知道了',closePanel)
 }
 function start(s){
@@ -65,7 +65,7 @@ function bar(msg){
 function enter(){
  if(busy)stopAI();mode='shop';closePanel();save();generation++
  const k=S.total%6,special=S.num===2
- G={k,special,name:['小夏','阿森','梨花','美月','小光','安安'][k],age:21+k*3,job:['舞者','攝影師','花藝師','插畫家','咖啡師','編輯'][k],nature:['活潑','慢熟','開朗','細心','直率','溫柔'][k],quality:k%2?'細軟直髮':'粗硬捲髮',scalp:k%2?'容易出油':'偏乾',history:k%2?'曾染髮':'沒有染燙',budget:special?230:150,want:wants[k],need:special?'明天要拍照，希望操作達 85 分':'想在家輕鬆整理',patience:100,sat:0,n:k%3,style:k===1?0:k===4?1:k%3,card:cardFor(k),errors:0}
+ G={k,request:k,special,name:['小夏','阿森','梨花','美月','小光','安安'][k],age:21+k*3,job:['舞者','攝影師','花藝師','插畫家','咖啡師','編輯'][k],nature:['活潑','慢熟','開朗','細心','直率','溫柔'][k],quality:k%2?'細軟直髮':'粗硬捲髮',scalp:k%2?'容易出油':'偏乾',history:k%2?'曾染髮':'沒有染燙',budget:special?230:150,want:wants[k],need:special?'明天要拍照，請留意我想要的效果':'想在家輕鬆整理',patience:100,sat:0,n:k%3,style:k===1?0:k===4?1:k%3,card:cardFor(k),errors:0}
  guest=[195,222];route=[[195,151],[54,151],[54,142]]
  bar('第 '+(S.num+1)+' / 3 位　'+(special?'特別來賓！':'')+'客人來了，點「接待」聽聽需求。')
  if(S.ai)prepare(G)
@@ -110,10 +110,11 @@ function consult(){
  info('設計師：「請問今天要做什麼項目呢？」')
  info((g.ai?(local?'AI 客人　':'AI 情境　'):'離線劇情　')+'「'+(g.story||'今天來換個心情。')+'我想'+g.want+'。」')
  info(g.need)
- const warn=info('請選擇服務')
+ info('請選擇服務')
  const list=row(dlg,'grid')
  services.forEach((s,i)=>btn(list,s,()=>{
- if(i!==g.k){g.errors++;g.patience=Math.max(0,g.patience-15);g.mood='氣';warn.textContent='再聽聽看，我想'+g.want+'。耐心 '+g.patience;return}
+ if(i!==g.k){g.question='';g.card=cardFor(i)}
+ g.k=i
  mode='work';closePanel();g.mood='';let x=[345,120,336,268,194,120][i],y=i===2?163:118
  route=[[54,147],[x,147],[x,y]];dest=[x-24,y+11]
  nav.replaceChildren();line.textContent='正在前往'+s+'區…'
@@ -122,7 +123,7 @@ function consult(){
  btn(dlg,'回到店裡',closePanel)
 }
 function shop(){
- popup('小鎮商店　'+S.money+' 金幣',true);info('剪刀與吹風機加 8 分，擴建增加座位與每單 20 金幣。其他購入後立即換裝。')
+ popup('小鎮商店　'+S.money+' 金幣',true);info('剪刀與吹風機讓剪髮與造型各多收 15 金幣，擴建增加座位與每單 20 金幣。其他購入後立即換裝。')
  const list=row(dlg,'grid')
  storeItems.forEach((s,i)=>{
  let price=i===9?900:80+i*25
@@ -147,24 +148,23 @@ function settings(){
  btn(dlg,'回標題',title)
  btn(dlg,'刪除存檔',()=>{if(confirm('確定永久刪除存檔？')){localStorage.removeItem(key);title()}})
 }
-function finish(score){
+function finish(){
  const g=G
- g.sat=Math.max(0,Math.min(100,Math.round((score===null?70:score*.7)+g.patience*.1+(g.correct?20:0)-(g.special&&score!==null&&score<85?15:0))))
- const cash=Math.round(g.budget*g.sat/100)+(owned(9)?20:0)+(S.num===2?60:0)
+ g.sat=g.hearts===3?100:70
+ const bonus=(g.k===1&&owned(0)||g.k===4&&owned(1))?15:0
+ const cash=bonus+Math.round(g.budget*g.sat/100)+(owned(9)?20:0)+(S.num===2?60:0)
  const before=level()
  S.money+=cash;S.income+=cash;S.num++;S.total++;S.xp+=Math.round(g.sat*.65);S.rep+=Math.floor(g.sat/15);S.sum+=g.sat
  if(g.sat===100)S.perfect++
  if(g.correct){S.right++;if(!S.cards.includes(g.card))S.cards.push(g.card)}
  save();mode='result'
  popup(g.sat>=75?'今天的造型完成了':'這次還可以更好')
- let pair=row();pair.append(portrait(g.n,g.style));el(pair,'span','服務前　→　服務後')
- g.style=[2,1,g.style,3,0,1][g.k];if(g.k===2)g.n=3
- g.mood=g.sat>=75?'好':'氣';pair.append(portrait(g.n,g.style,g.mood))
- info((score===null?'洗頭完成':'操作 '+score)+'　滿意度 '+g.sat+'%　收入 +'+cash+(S.num===3?'（含每日任務）':''))
+ dlg.append(portrait(g.n,g.style,g.mood))
+ info(g.result+'　'+g.hearts+' / 3 顆心　收入 +'+cash+(S.num===3?'（含每日任務）':''))
  info((g.correct?'獲得圖鑑卡　'+cards[g.card][1]:'下回再挑戰知識卡')+(level()>before?'　升級！Lv.'+level():''))
  sound(988,.3);if(level()>before){dlg.querySelector('h2').animate([{transform:'scale(.85)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],600);setTimeout(()=>sound(1318,.5),180)}
  const p=info('離線評語　'+(g.sat>=75?'正合我意，下次見！':'下次請再確認我的需求。'))
- ask('服務評價','你是客人，做了'+services[g.k]+'，滿意度'+g.sat+'/100'+(score===null?'，洗頭不計分':'，操作'+score)+'。用一句口語評價服務。').then(a=>{if(a)p.textContent='AI 評語　'+a})
+ ask('服務評價','你是客人，做了'+services[g.k]+'，滿意度'+g.sat+'/100，成品為'+g.result+'。用一句口語評價服務。').then(a=>{if(a)p.textContent='AI 評語　'+a})
  btn(dlg,'到櫃台結帳',()=>{
  closePanel();route=[[guest[0],145],[129,145],[129,195],[195,195],[195,245]];dest=[102,193];line.textContent='客人正在結帳，謝謝光臨！'
  let id=setInterval(()=>{if(!route.length){clearInterval(id);S.num===3?summary():enter()}},60)

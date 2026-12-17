@@ -55,7 +55,7 @@ async function prepare(g){
  const question=await ask('知識出題','根據「'+card[3]+'」寫一句客人情境問句。必須包含「'+card[1]+'」，結尾用問號。不要給答案。第二行只寫來源代號 '+card[0])
  const [q,proof]=question.replace(/[「」“”]/g,'').split('\n').filter(a=>a.trim()&&!/^[- ]+$/.test(a))
  const topic=['汗|皮脂','乾洗','毛囊|週期','髮質|挑選','免沖|沖洗','吹風|熱','矽靈|觸感','落髮|掉髮','生物素','分岔|分叉'][g.card]
- if(new RegExp(topic).test(q)&&q?.includes(card[1])&&/[？?]$/.test(q)&&proof?.trim()===card[0]&&card[5].length&&!q.includes(card[2])&&!q.includes(card[3]))g.question=q
+ if(g.request===g.k&&new RegExp(topic).test(q)&&q?.includes(card[1])&&/[？?]$/.test(q)&&proof?.trim()===card[0]&&card[5].length&&!q.includes(card[2])&&!q.includes(card[3]))g.question=q
 }
 function logs(append=false){
  const p=append===true?el(dlg,'div'):dlg
@@ -84,7 +84,7 @@ function book(){
  if(S.cards.includes(i))cardView(i,d);else d.removeAttribute('open')
  })
 }
-function quiz(score){
+function quiz(){
  mode='quiz';const i=G.card,card=cards[i]
  popup('客人的問題　／　'+card[1])
  info(G.question?'AI 情境　'+G.question:'離線題庫　'+G.name+' 想了解'+card[1]+'。')
@@ -95,6 +95,6 @@ function quiz(score){
  if(!G.correct){
  const a=info('離線老師　請比較迷思與上方原文。')
  ask('老師提示','玩家誤信「'+card[2]+'」。依據「'+card[3]+'」請用一句反問提示，不提供新資訊，後面逐字引用正解「'+card[3]+'」。').then(v=>{if(v&&v.includes(card[3]))a.textContent='AI 老師（請以原文為準）　'+v})}
- btn(dlg,'查看成果',()=>finish(score),'primary')
+ btn(dlg,'查看成果',()=>finish(),'primary')
  })
 }
